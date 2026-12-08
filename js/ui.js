@@ -171,6 +171,7 @@ export function createUI({ hotspots, onSelect, onOverview, onMode, onClose }) {
       const p = h.pairs[photoIdx % h.pairs.length];
       $('#photo-next').hidden = h.pairs.length < 2;
       media.dataset.state = 'loading';
+      media.classList.toggle('land', !!p.land); // landscape photos get a 4:3 frame
       before.src = `assets/pairs/${p.img}-avant.${p.ext || 'webp'}`;
       after.src = `assets/pairs/${p.img}-apres.${p.ext || 'webp'}`;
       await Promise.all([before.decode(), after.decode()]).catch(() => {});
@@ -180,6 +181,7 @@ export function createUI({ hotspots, onSelect, onOverview, onMode, onClose }) {
       slider.value = 50; panel.style.setProperty('--split', '50%');
       return;
     }
+    media.classList.remove('land');
     const photo = h.photos.length ? h.photos[photoIdx % h.photos.length] : null;
     $('#photo-next').hidden = h.photos.length < 2;
     media.dataset.state = 'loading';
@@ -407,6 +409,7 @@ export function createUI({ hotspots, onSelect, onOverview, onMode, onClose }) {
     // card shows the site as it is, then turns to the project.
     tiltTo(fromDeck ? REST : -REST, 0, true);
     // the small pictures first (already loaded for the deck), then the full ones once decoded
+    gFrame.classList.toggle('land', !!p.land);
     gBefore.src = thumb(p.img, 'avant'); gAfter.src = thumb(p.img, 'apres');
     const full = ['avant', 'apres'].map((side) => { const im = new Image(); im.src = `assets/pairs/${p.img}-${side}.${p.ext || 'webp'}`; return im; });
     if (!fromDeck) {
