@@ -171,8 +171,8 @@ export function createUI({ hotspots, onSelect, onOverview, onMode, onClose }) {
       const p = h.pairs[photoIdx % h.pairs.length];
       $('#photo-next').hidden = h.pairs.length < 2;
       media.dataset.state = 'loading';
-      before.src = `assets/pairs/${p.img}-avant.webp`;
-      after.src = `assets/pairs/${p.img}-apres.webp`;
+      before.src = `assets/pairs/${p.img}-avant.${p.ext || 'webp'}`;
+      after.src = `assets/pairs/${p.img}-apres.${p.ext || 'webp'}`;
       await Promise.all([before.decode(), after.decode()]).catch(() => {});
       if (hotspots[current] !== h) return;
       media.dataset.state = 'compare';
@@ -408,7 +408,7 @@ export function createUI({ hotspots, onSelect, onOverview, onMode, onClose }) {
     tiltTo(fromDeck ? REST : -REST, 0, true);
     // the small pictures first (already loaded for the deck), then the full ones once decoded
     gBefore.src = thumb(p.img, 'avant'); gAfter.src = thumb(p.img, 'apres');
-    const full = ['avant', 'apres'].map((side) => { const im = new Image(); im.src = `assets/pairs/${p.img}-${side}.webp`; return im; });
+    const full = ['avant', 'apres'].map((side) => { const im = new Image(); im.src = `assets/pairs/${p.img}-${side}.${p.ext || 'webp'}`; return im; });
     if (!fromDeck) {
       if (reduced) settle(1);
       else flipTimer = setTimeout(() => { if (!touched) settle(1); }, 900);
@@ -417,7 +417,7 @@ export function createUI({ hotspots, onSelect, onOverview, onMode, onClose }) {
     if (PAIRS[gi] !== p || !galOpen) return;
     gBefore.src = full[0].src; gAfter.src = full[1].src;
     const n = PAIRS[(gi + 1) % PAIRS.length]; // warm the next pair
-    [new Image(), new Image()].forEach((im, j) => (im.src = `assets/pairs/${n.img}-${j ? 'apres' : 'avant'}.webp`));
+    [new Image(), new Image()].forEach((im, j) => (im.src = `assets/pairs/${n.img}-${j ? 'apres' : 'avant'}.${n.ext || 'webp'}`));
   }
   function openGallery(i = 0) {
     lastFocus = document.activeElement; galOpen = true;
